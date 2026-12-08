@@ -5,6 +5,10 @@
 <title>Masokwe Shootout</title>
 <meta name="claude:search" content="Masokwe Shootout is a 2D jetpack arena shooter for phones and desktop browsers. Players fly around a floating-island map with twin virtual joysticks, pick up weapons and race to 15 knockouts. Friends join a game with a four-letter code, or you can practice against bots. Side-view multiplayer deathmatch with a dusk sky look.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#141a36">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,700;1,700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -676,7 +680,7 @@ $('leave').addEventListener('click', leave);
 
 /* ================= rendering ================= */
 let cssW = 0, cssH = 0, dpr = 1;
-function resize() { dpr = Math.min(2, devicePixelRatio || 1); cssW = innerWidth; cssH = innerHeight; cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr); cam.zoom = Math.max(cssH / 540, cssW / 1350); }
+function resize() { dpr = Math.min(2, devicePixelRatio || 1); cssW = innerWidth; cssH = innerHeight; cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr); cam.zoom = Math.max(cssH / 430, cssW / 1080); }
 addEventListener('resize', resize); resize();
 
 const mapCv = document.createElement('canvas'); mapCv.width = WW; mapCv.height = WH;
