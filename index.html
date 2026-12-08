@@ -680,7 +680,7 @@ $('leave').addEventListener('click', leave);
 
 /* ================= rendering ================= */
 let cssW = 0, cssH = 0, dpr = 1;
-function resize() { dpr = Math.min(2, devicePixelRatio || 1); cssW = innerWidth; cssH = innerHeight; cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr); cam.zoom = Math.max(cssH / 430, cssW / 1080); }
+function resize() { dpr = Math.min(2, devicePixelRatio || 1); cssW = innerWidth; cssH = innerHeight; cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr); cam.base = Math.max(cssH / 430, cssW / 1080); cam.zoom = cam.base; }
 addEventListener('resize', resize); resize();
 
 const mapCv = document.createElement('canvas'); mapCv.width = WW; mapCv.height = WH;
@@ -773,7 +773,9 @@ function render(dt) {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // camera
   let tx, ty;
-  if (running && me) { tx = me.x + Math.cos(me.aim) * 70; ty = me.y + Math.sin(me.aim) * 40; }
+  const wide = running && me && me.alive ? ({ sniper: .55, rocket: .85 })[me.wid] || 1 : 1;      // long-range weapons see further
+  cam.zoom = lerp(cam.zoom, cam.base * wide, Math.min(1, dt * 5));
+  if (running && me) { const la = wide < .7 ? 2.4 : 1; tx = me.x + Math.cos(me.aim) * 70 * la; ty = me.y + Math.sin(me.aim) * 40 * la; }
   else { tx = WW / 2 + Math.sin(T * .12) * WW * .3; ty = WH * .55 + Math.sin(T * .09) * WH * .2; }
   const hw = cssW / 2 / cam.zoom, hh = cssH / 2 / cam.zoom, k = running ? Math.min(1, dt * 8) : 1;
   cam.x = lerp(cam.x, hw * 2 >= WW ? WW / 2 : clamp(tx, hw, WW - hw), k); cam.y = lerp(cam.y, hh * 2 >= WH ? WH / 2 : clamp(ty, hh, WH - hh), k);
