@@ -695,7 +695,14 @@ function landmarks(m) {
     for (const tx of [7, 21]) both(tx, (x, y) => { for (let i = -1; i <= 1; i++) { m.fillStyle = i ? '#aab0bd' : '#c3c8d2'; m.fillRect(x + i * 46 - 22, y - 250, 44, 250); m.fillStyle = '#8d93a1'; m.beginPath(); m.moveTo(x + i * 46 - 24, y - 250); m.lineTo(x + i * 46, y - 282); m.lineTo(x + i * 46 + 24, y - 250); m.fill(); m.fillStyle = 'rgba(0,0,0,.12)'; for (let k = 1; k < 6; k++) m.fillRect(x + i * 46 - 22, y - 250 + k * 42, 44, 3); } m.fillStyle = '#8d93a1'; m.fillRect(x - 68, y - 262, 136, 6); });
     sign(WW / 2, gy(35, 2) - 60, 330, 'ELDORET · CITY OF CHAMPIONS', '#1f6b3a', '#f2f2f2');
   } else if (mapIdx === 1) {                             // Roysambu: matatus, street lights and the highway sign
-    for (const tx of [11, 20, 30]) both(tx, (x, y) => { y = 38 * TILE; m.fillStyle = '#f2f2f2'; m.fillRect(x - 46, y - 46, 92, 36); m.fillStyle = '#f2c230'; m.fillRect(x - 46, y - 28, 92, 7); m.fillStyle = '#26324a'; for (let i = 0; i < 4; i++) m.fillRect(x - 40 + i * 21, y - 42, 16, 11); m.fillStyle = '#c8452f'; m.fillRect(x - 46, y - 50, 92, 5); m.fillStyle = '#15161f'; m.beginPath(); m.arc(x - 26, y - 9, 9, 0, 6.28); m.arc(x + 26, y - 9, 9, 0, 6.28); m.fill(); });
+    for (const tx of [11.5, 20.5, 30]) both(tx, (x, y) => { y = 38 * TILE;                 // pink Thika Road minibus
+      const rb = (a, b, w, h, r, c) => { m.fillStyle = c; m.beginPath(); m.roundRect(a, b, w, h, r); m.fill(); };
+      rb(x - 66, y - 64, 132, 52, [14, 10, 6, 6], '#ff3fa4'); rb(x - 66, y - 30, 132, 18, [0, 0, 6, 6], '#c2187a');
+      m.fillStyle = '#ffe14a'; m.fillRect(x - 66, y - 33, 132, 4);
+      m.fillStyle = '#1b1f33'; for (let i = 0; i < 5; i++) m.fillRect(x - 58 + i * 22, y - 58, 18, 20); m.fillRect(x + 52, y - 58, 12, 22);
+      m.strokeStyle = '#fff'; m.lineWidth = 3; m.beginPath(); m.moveTo(x - 60, y - 16); m.quadraticCurveTo(x - 10, y - 34, x + 40, y - 18); m.stroke();
+      m.fillStyle = '#7df9ff'; m.fillRect(x - 60, y - 67, 120, 3); m.fillStyle = '#fff6c9'; m.fillRect(x + 60, y - 26, 6, 7); m.fillStyle = '#ff5a4a'; m.fillRect(x - 66, y - 26, 4, 7);
+      for (const wx of [-38, 38]) { m.fillStyle = '#15161f'; m.beginPath(); m.arc(x + wx, y - 11, 11, 0, 6.28); m.fill(); m.fillStyle = '#c9ccd6'; m.beginPath(); m.arc(x + wx, y - 11, 5, 0, 6.28); m.fill(); } });
     for (const tx of [2, 13, 31]) both(tx, (x, y) => { m.fillStyle = '#2b2d3d'; m.fillRect(x - 2, y - 150, 4, 150); m.fillRect(x - 2, y - 150, 30, 4); m.fillStyle = 'rgba(255,225,150,.9)'; m.fillRect(x + 20, y - 146, 12, 5); m.fillStyle = 'rgba(255,225,150,.12)'; m.beginPath(); m.moveTo(x + 26, y - 141); m.lineTo(x - 30, y); m.lineTo(x + 82, y); m.fill(); });
     sign(WW / 2, gy(35, 2) - 60, 300, 'ROYSAMBU · THIKA RD', '#1f6b3a', '#f2f2f2');
   } else if (mapIdx === 2) {                             // Sugoi: the school
