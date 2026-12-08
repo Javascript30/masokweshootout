@@ -171,9 +171,11 @@ const MAPS = [
   { name: 'Roysambu', sky: ['#1b2a55', '#6b4a8a', '#f29a6b'], rock: [60, 62, 78], top: '#d9783f', hi: '#f3a56e', lo: '#9c4f25', ridge: ['rgba(74,58,112,.6)', 'rgba(42,36,64,.8)'], sun: 'rgba(255,214,150,.9)',
     plats: [[4,26,6,12],[14,20,5,18],[23,28,6,10],[32,22,4,16],[10,14,4,1],[20,12,5,1],[27,17,4,1],[1,16,3,1],[30,9,6,1],[8,8,4,1],[22,5,3,1]],
     picks: [['shotgun',6,20],['smg',16,15],['sniper',9,5],['rocket',35,5],['health',25,22],['health',35,15],['health',11,30]] },
-  { name: 'Sugoi', sky: ['#3a5a9a', '#e8a35c', '#ffd98a'], rock: [122, 58, 36], top: '#7fb043', hi: '#c1e07a', lo: '#55802b', ridge: ['rgba(150,110,60,.55)', 'rgba(96,74,40,.75)'], sun: 'rgba(255,240,190,.95)',
-    plats: [[1,36,8,2],[9,34,6,4],[15,36,6,2],[21,33,5,5],[26,36,4,2],[30,35,6,3],[4,28,6,1],[14,27,5,1],[24,26,4,1],[32,27,4,2],[8,20,6,1],[18,18,6,2],[28,19,5,1],[2,12,5,1],[12,11,5,1],[22,10,5,1],[32,12,4,1],[30,5,6,1]],
-    picks: [['shotgun',11,30],['smg',6,25],['sniper',14,8],['rocket',35,2],['health',20,15],['health',35,22],['health',35,31]] },
+  { name: 'Sugoi', sky: ['#3f8fd6', '#9fd0f0', '#eaf4d8'], rock: [122, 58, 36], top: '#7fb043', hi: '#c1e07a', lo: '#55802b', ridge: ['rgba(104,160,96,.55)', 'rgba(60,112,70,.75)'], sun: 'rgba(255,250,215,.95)',
+    // a school compound: two-storey classroom block, single-storey block, assembly ground with dais, water tower, trees
+    plats: [[4,31,1,5],[13,31,1,5],[3,30,12,1],[4,25,1,3],[13,25,1,3],[3,24,12,1],[18,31,1,5],[27,31,1,5],[17,30,12,1],[33,36,3,2],[34,22,2,1],
+            [9,18,5,1],[21,22,4,1],[29,26,3,1],[1,20,2,1],[15,14,4,1],[26,13,5,1],[2,10,5,1],[10,7,4,1],[20,6,4,1],[31,8,5,1],[30,17,3,1],[16,26,1,1],[22,17,3,1]],
+    picks: [['shotgun',8,34],['smg',8,27],['sniper',11,4],['rocket',35,5],['health',22,34],['health',35,18],['health',35,33]] },
   { name: 'Iten', sky: ['#4a7fc0', '#b9d8ee', '#f4e6cf'], rock: [92, 70, 62], top: '#c8452f', hi: '#f08a70', lo: '#8c2b1c', ridge: ['rgba(120,140,170,.5)', 'rgba(80,100,130,.7)'], sun: 'rgba(255,250,225,.9)',
     plats: [[1,10,6,28],[7,16,5,22],[12,22,5,16],[17,28,5,10],[22,33,4,5],[30,26,6,1],[33,17,3,4],[26,20,3,1],[28,12,5,1],[20,14,4,1],[14,8,4,1],[32,6,4,1],[24,6,3,1]],
     picks: [['shotgun',14,18],['smg',9,12],['sniper',3,5],['rocket',35,10],['health',19,24],['health',35,22],['health',35,30]] },
@@ -184,9 +186,8 @@ const EXTRA = [
     cut: [[32,20,4,2],[24,36,4,2]] },
   { add: [[10,33,2,1],[19,26,2,1],[21,34,2,1],[29,34,2,1],[12,22,2,1],[1,30,2,1],[1,22,2,1],[16,6,3,1],[27,24,3,1],[30,16,2,1],[34,14,2,1],[4,24,1,2],[18,18,1,2],[10,27,2,1],[20,31,2,1]],
     cut: [[4,31,6,2],[14,24,5,2],[14,32,5,2],[23,32,6,2],[32,26,4,2],[32,34,4,4],[6,27,2,4],[25,29,2,3]] },
-  { add: [[1,30,2,1],[10,30,3,1],[20,29,2,1],[29,31,3,1],[1,20,4,1],[15,22,2,1],[25,15,3,1],[34,22,2,1],[7,15,3,1],[18,6,3,1],[27,7,2,1],[1,6,3,1],[18,16,1,2],[23,16,1,2],[32,10,1,2],[4,26,1,2],[12,24,2,1],[26,23,2,1]],
-    cut: [[9,35,6,1],[21,35,5,1],[11,34,2,1]] },
-  { add: [[24,28,3,1],[27,31,2,1],[28,22,2,1],[22,20,2,1],[19,10,2,1],[8,5,3,1],[30,34,2,1],[34,31,2,1],[29,16,2,1],[10,12,2,1],[15,18,2,1],[20,24,2,1],[25,35,2,1],[30,24,1,2]],
+  { add: [], cut: [] },
+  { add: [[24,28,3,1],[27,31,2,1],[28,22,2,1],[22,20,2,1],[19,10,2,1],[8,5,3,1],[30,34,2,1],[29,16,2,1],[10,12,2,1],[15,18,2,1],[20,24,2,1],[25,35,2,1],[30,24,1,2]],
     cut: [[3,14,4,2],[8,20,4,2],[13,26,4,2],[17,31,5,2],[2,14,1,16],[2,30,9,2],[8,26,5,2]] },
 ];
 let MAP = MAPS[0], mapIdx = 0;
@@ -201,7 +202,7 @@ function loadMap(i) {
   EXTRA[mapIdx].add.forEach(([x, y, w, h]) => { rect(x, y, w, h); rect(MW - x - w, y, w, h); });
   EXTRA[mapIdx].cut.forEach(([x, y, w, h]) => { rect(x, y, w, h, 0); rect(MW - x - w, y, w, h, 0); });
   SPAWNS.length = 0; PICKUPS.length = 0; BUSHES.length = 0; DECOR.length = 0;
-  const open = (tx, ty, n) => { if (!solid(tx, ty)) return false; for (let k = 1; k <= n; k++) if (solid(tx, ty - k)) return false; return true; };
+  const open = (tx, ty, n) => { if (mapIdx === 2 && tx >= 3 && tx <= 28 && ty >= 24) return false; if (!solid(tx, ty)) return false; for (let k = 1; k <= n; k++) if (solid(tx, ty - k)) return false; return true; };
   for (let ty = 3; ty < MH - 1; ty++) for (let tx = 2; tx < 35; tx++) {
     if (open(tx, ty, 2) && open(tx + 1, ty, 2) && (tx * 73 + ty * 151 + mapIdx * 31) % 5 === 0) { BUSHES.push({ x: (tx + 1) * TILE, y: ty * TILE }, { x: WW - (tx + 1) * TILE, y: ty * TILE }); tx += 2; }
     else if (open(tx, ty, 4) && (tx * 37 + ty * 91 + mapIdx * 17) % 6 === 0) DECOR.push({ x: (tx + .5) * TILE, y: ty * TILE, k: (tx + ty) % 3 }, { x: WW - (tx + .5) * TILE, y: ty * TILE, k: (tx + ty) % 3 });
@@ -685,8 +686,50 @@ function resize() { dpr = Math.min(2, devicePixelRatio || 1); cssW = innerWidth;
 addEventListener('resize', resize); resize();
 
 const mapCv = document.createElement('canvas'); mapCv.width = WW; mapCv.height = WH;
+// scenery painted behind the platforms: what each place is known for
+function landmarks(m) {
+  const gy = (tx, ty) => { while (ty < MH - 2 && !solid(tx, ty + 1)) ty++; return (ty + 1) * TILE; };
+  const both = (tx, fn) => { fn((tx + .5) * TILE, gy(tx, 30)); fn(WW - (tx + .5) * TILE, gy(tx, 30)); };
+  const sign = (x, y, w, text, bg, fg) => { m.fillStyle = '#2b2d3d'; m.fillRect(x - w / 2 + 14, y, 6, 60); m.fillRect(x + w / 2 - 20, y, 6, 60); m.fillStyle = bg; m.fillRect(x - w / 2, y - 44, w, 48); m.strokeStyle = fg; m.lineWidth = 2; m.strokeRect(x - w / 2 + 4, y - 40, w - 8, 40); m.fillStyle = fg; m.font = '700 20px "Chakra Petch", "Trebuchet MS", sans-serif'; m.textAlign = 'center'; m.fillText(text, x, y - 13); };
+  if (mapIdx === 0) {                                    // Eldoret: grain silos and maize country
+    for (const tx of [7, 21]) both(tx, (x, y) => { for (let i = -1; i <= 1; i++) { m.fillStyle = i ? '#aab0bd' : '#c3c8d2'; m.fillRect(x + i * 46 - 22, y - 250, 44, 250); m.fillStyle = '#8d93a1'; m.beginPath(); m.moveTo(x + i * 46 - 24, y - 250); m.lineTo(x + i * 46, y - 282); m.lineTo(x + i * 46 + 24, y - 250); m.fill(); m.fillStyle = 'rgba(0,0,0,.12)'; for (let k = 1; k < 6; k++) m.fillRect(x + i * 46 - 22, y - 250 + k * 42, 44, 3); } m.fillStyle = '#8d93a1'; m.fillRect(x - 68, y - 262, 136, 6); });
+    sign(WW / 2, gy(35, 2) - 60, 330, 'ELDORET · CITY OF CHAMPIONS', '#1f6b3a', '#f2f2f2');
+  } else if (mapIdx === 1) {                             // Roysambu: matatus, street lights and the highway sign
+    for (const tx of [11, 20, 30]) both(tx, (x, y) => { y = 38 * TILE; m.fillStyle = '#f2f2f2'; m.fillRect(x - 46, y - 46, 92, 36); m.fillStyle = '#f2c230'; m.fillRect(x - 46, y - 28, 92, 7); m.fillStyle = '#26324a'; for (let i = 0; i < 4; i++) m.fillRect(x - 40 + i * 21, y - 42, 16, 11); m.fillStyle = '#c8452f'; m.fillRect(x - 46, y - 50, 92, 5); m.fillStyle = '#15161f'; m.beginPath(); m.arc(x - 26, y - 9, 9, 0, 6.28); m.arc(x + 26, y - 9, 9, 0, 6.28); m.fill(); });
+    for (const tx of [2, 13, 31]) both(tx, (x, y) => { m.fillStyle = '#2b2d3d'; m.fillRect(x - 2, y - 150, 4, 150); m.fillRect(x - 2, y - 150, 30, 4); m.fillStyle = 'rgba(255,225,150,.9)'; m.fillRect(x + 20, y - 146, 12, 5); m.fillStyle = 'rgba(255,225,150,.12)'; m.beginPath(); m.moveTo(x + 26, y - 141); m.lineTo(x - 30, y); m.lineTo(x + 82, y); m.fill(); });
+    sign(WW / 2, gy(35, 2) - 60, 300, 'ROYSAMBU · THIKA RD', '#1f6b3a', '#f2f2f2');
+  } else if (mapIdx === 2) {                             // Sugoi: the school
+    for (const side of [0, 1]) {
+      const X = tx => side ? WW - tx * TILE : tx * TILE, room = (a, b, y0, y1, board) => {
+        const x0 = Math.min(X(a), X(b)), w = Math.abs(X(b) - X(a)); m.fillStyle = '#bfa97f'; m.fillRect(x0, y0 * TILE, w, (y1 - y0) * TILE);
+        m.fillStyle = '#a8926a'; m.fillRect(x0, y1 * TILE - 46, w, 46);
+        for (let i = 0; i < 3; i++) { const wx = x0 + w * (.14 + i * .3); if (board && i === 1) { m.fillStyle = '#5a4630'; m.fillRect(wx - 44, y0 * TILE + 34, 128, 70); m.fillStyle = '#1f4a38'; m.fillRect(wx - 39, y0 * TILE + 39, 118, 60); m.fillStyle = 'rgba(255,255,255,.75)'; m.font = '600 15px sans-serif'; m.textAlign = 'left'; m.fillText('2 + 2 = 4', wx - 30, y0 * TILE + 62); m.fillText('A B C D', wx - 30, y0 * TILE + 86); }
+          else { m.fillStyle = '#7a6748'; m.fillRect(wx - 4, y0 * TILE + 30, 58, 66); m.fillStyle = '#a9d3ee'; m.fillRect(wx, y0 * TILE + 34, 23, 58); m.fillRect(wx + 27, y0 * TILE + 34, 23, 58); } }
+        for (let i = 0; i < 3; i++) { const dx = x0 + w * (.2 + i * .28); m.fillStyle = '#6b4a2a'; m.fillRect(dx, y1 * TILE - 34, 46, 6); m.fillRect(dx + 4, y1 * TILE - 28, 4, 28); m.fillRect(dx + 38, y1 * TILE - 28, 4, 28); }
+      };
+      room(5, 13, 31, 38, true); room(5, 13, 25, 30, true); room(19, 27, 31, 38, true);
+      // goalposts on the playing field, trunks under the tree canopies, water tower legs
+      const gx = X(30.5); m.strokeStyle = '#f2f2f2'; m.lineWidth = 6; m.strokeRect(gx - 50, 38 * TILE - 96, 100, 110); m.strokeStyle = 'rgba(255,255,255,.3)'; m.lineWidth = 1; for (let i = 1; i < 8; i++) { m.beginPath(); m.moveTo(gx - 50 + i * 12.5, 38 * TILE - 96); m.lineTo(gx - 50 + i * 12.5, 38 * TILE); m.stroke(); }
+      for (const [tx, ty, w] of [[9,18,5],[21,22,4],[29,26,3],[15,14,4],[26,13,5],[2,10,5],[10,7,4],[20,6,4],[30,17,3],[22,17,3]]) { const cx = X(tx + w / 2), c = Math.floor(tx + w / 2); let b = ty + 1; while (b < MH - 2 && !solid(c, b)) b++; m.fillStyle = '#5a3d26'; m.fillRect(cx - 7, (ty + 1) * TILE, 14, (b - ty - 1) * TILE); }
+      m.fillStyle = '#4a4e60'; for (const lx of [34.2, 35.7]) m.fillRect(X(lx) - 4, 23 * TILE, 8, 13 * TILE);
+    }
+    m.strokeStyle = '#4a4e60'; m.lineWidth = 4; for (let k = 0; k < 4; k++) { m.beginPath(); m.moveTo(34.2 * TILE, (24 + k * 3) * TILE); m.lineTo(37.8 * TILE, (27 + k * 3) * TILE); m.moveTo(37.8 * TILE, (24 + k * 3) * TILE); m.lineTo(34.2 * TILE, (27 + k * 3) * TILE); m.stroke(); }
+    m.fillStyle = '#20222e'; m.fillRect(WW / 2 - 58, 22 * TILE - 96, 116, 96); m.fillStyle = '#3a3d52'; m.fillRect(WW / 2 - 62, 22 * TILE - 100, 124, 10); m.fillStyle = '#f2f2f2'; m.font = '700 16px sans-serif'; m.textAlign = 'center'; m.fillText('MAJI', WW / 2, 22 * TILE - 44);
+    // flagpole with the national flag on the assembly ground
+    const fx = WW / 2 - 150, fy = 38 * TILE; m.fillStyle = '#d9dbe3'; m.fillRect(fx - 3, fy - 300, 6, 300);
+    [['#111', 0, 22], ['#f2f2f2', 22, 4], ['#bb1f1f', 26, 22], ['#f2f2f2', 48, 4], ['#1f7a3a', 52, 22]].forEach(([c, o, h]) => { m.fillStyle = c; m.fillRect(fx + 3, fy - 298 + o, 112, h); });
+    m.fillStyle = '#bb1f1f'; m.beginPath(); m.ellipse(fx + 59, fy - 261, 11, 24, 0, 0, 6.28); m.fill(); m.fillStyle = '#111'; m.fillRect(fx + 48, fy - 264, 22, 6);
+    sign(23 * TILE, 30 * TILE - 60, 250, 'SUGOI SCHOOL', '#24457a', '#f2f2f2');
+  } else {                                               // Iten: the arch over the road
+    const y = 38 * TILE, x = WW / 2; m.fillStyle = '#d9dbe3'; m.fillRect(x - 300, y - 250, 22, 250); m.fillRect(x + 278, y - 250, 22, 250);
+    m.fillStyle = '#c8452f'; m.beginPath(); m.moveTo(x - 310, y - 240); m.quadraticCurveTo(x, y - 380, x + 310, y - 240); m.lineTo(x + 310, y - 180); m.quadraticCurveTo(x, y - 320, x - 310, y - 180); m.fill();
+    m.fillStyle = '#f2f2f2'; m.textAlign = 'center'; m.font = '700 24px "Chakra Petch", "Trebuchet MS", sans-serif'; m.fillText('WELCOME TO ITEN', x, y - 262); m.font = '700 18px "Chakra Petch", "Trebuchet MS", sans-serif'; m.fillText('HOME OF CHAMPIONS', x, y - 236);
+    m.fillStyle = 'rgba(255,255,255,.6)'; for (let i = 0; i < 16; i++) m.fillRect(x - 620 + i * 80, y - 6, 44, 4);
+  }
+}
 function paintMap() {
-  const m = mapCv.getContext('2d'), [r0, g0, b0] = MAP.rock; m.clearRect(0, 0, WW, WH);
+  const m = mapCv.getContext('2d'); m.clearRect(0, 0, WW, WH);
+  landmarks(m);
   for (const d of DECOR) {
     const x = d.x, y = d.y;
     if (mapIdx === 1) {                                  // rooftop water tank or aerial
@@ -702,14 +745,20 @@ function paintMap() {
   }
   for (let ty = 0; ty < MH; ty++) for (let tx = 0; tx < MW; tx++) {
     if (!solid(tx, ty)) continue;
-    const x = tx * TILE, y = ty * TILE, v = ((tx * 7 + ty * 13) % 5) * 2;
+    const x = tx * TILE, y = ty * TILE, v = ((tx * 7 + ty * 13) % 5) * 2, ax = Math.min(tx, MW - 1 - tx);
+    let [r0, g0, b0] = MAP.rock, top = MAP.top, hi = MAP.hi, lo = MAP.lo;
+    if (mapIdx === 2 && ty < 36 && ty > 0 && tx > 0 && tx < MW - 1) {
+      if (ax >= 3 && ax <= 28 && ty >= 24) { [r0, g0, b0] = [222, 205, 170]; top = '#5d7fa3'; hi = '#a9c2da'; lo = null; }      // painted walls, iron-sheet roofs
+      else if (ax >= 34 && ty === 22) { [r0, g0, b0] = [70, 74, 90]; top = '#8a8fa5'; hi = '#c5c9d8'; lo = null; }              // water tower deck
+      else { [r0, g0, b0] = [52, 104, 48]; top = '#6fae3c'; hi = '#b7e07a'; lo = '#2f6a2c'; }                                      // tree canopies
+    }
     m.fillStyle = 'rgb(' + (r0 + v) + ',' + (g0 + v) + ',' + (b0 + v) + ')'; m.fillRect(x, y, TILE, TILE);
     m.fillStyle = 'rgba(0,0,0,.18)'; if ((tx + ty) % 3 === 0) m.fillRect(x + 8, y + 14, 14, 5); if ((tx * 3 + ty) % 4 === 0) m.fillRect(x + 22, y + 26, 10, 4);
     if (mapIdx === 1 && (tx + ty * 2) % 3 === 1 && solid(tx, ty - 1)) { m.fillStyle = (tx * 5 + ty * 3) % 4 ? 'rgba(255,214,130,.55)' : 'rgba(20,22,40,.6)'; m.fillRect(x + 12, y + 10, 16, 18); }
     if (!solid(tx, ty + 1)) { m.fillStyle = 'rgba(0,0,0,.4)'; m.fillRect(x, y + TILE - 5, TILE, 5); }
     if (!solid(tx - 1, ty)) { m.fillStyle = 'rgba(255,255,255,.07)'; m.fillRect(x, y, 3, TILE); }
     if (!solid(tx + 1, ty)) { m.fillStyle = 'rgba(0,0,0,.25)'; m.fillRect(x + TILE - 3, y, 3, TILE); }
-    if (!solid(tx, ty - 1)) { m.fillStyle = MAP.top; m.fillRect(x, y, TILE, 8); m.fillStyle = MAP.hi; m.fillRect(x, y, TILE, 2); m.fillStyle = MAP.lo; for (let i = 0; i < 3; i++) m.fillRect(x + 4 + i * 13, y + 8, 6, 3 + ((tx + i) % 3) * 2); }
+    if (!solid(tx, ty - 1)) { m.fillStyle = top; m.fillRect(x, y, TILE, 8); m.fillStyle = hi; m.fillRect(x, y, TILE, 2); if (lo) { m.fillStyle = lo; for (let i = 0; i < 3; i++) m.fillRect(x + 4 + i * 13, y + 8, 6, 3 + ((tx + i) % 3) * 2); } else { m.fillStyle = 'rgba(0,0,0,.18)'; for (let i = 0; i < 4; i++) m.fillRect(x + 3 + i * 10, y + 2, 3, 6); } }
   }
 }
 const ridges = [0, 1].map(k => { const a = []; for (let i = 0; i <= 60; i++) a.push(.5 + .5 * Math.sin(i * (.9 + k * .6) + k * 2) * Math.sin(i * .37 + k)); return a; });
